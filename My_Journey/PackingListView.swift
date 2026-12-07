@@ -98,8 +98,13 @@ struct PackingList: View {
     }
 
     func deleteItems(offsets: IndexSet) {
-        if journey.packlist == nil { return }
+        guard let packlist = journey.packlist else { return }
+        let itemsToDelete = offsets.map { packlist[$0] }
         journey.packlist?.remove(atOffsets: offsets)
+        // Nur aus dem Array entfernen würde den Eintrag in der Datenbank verwaist zurücklassen
+        for item in itemsToDelete {
+            item.modelContext?.delete(item)
+        }
     }
     
 }

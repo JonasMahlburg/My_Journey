@@ -13,6 +13,7 @@ final class PackItem: Identifiable {
     var id: UUID
     var name: String
     var isPacked: Bool
+    var journey: Journey?
 
     init(name: String, isPacked: Bool = false) {
         self.id = UUID()

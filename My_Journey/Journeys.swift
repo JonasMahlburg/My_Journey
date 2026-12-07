@@ -49,8 +49,9 @@ class Journey {
     var startDate: Date
     var vehicle: String
     var infos: [String]?
+    @Relationship(deleteRule: .cascade, inverse: \PackItem.journey)
     var packlist: [PackItem]?
-    
+
     init(destination: String, stops: [String]? = nil, startDate: Date, vehicle: String, infos: [String]? = nil, start: String, packlist: [PackItem]? = nil) {
         self.destination = destination
         self.stops = stops
