@@ -13,7 +13,7 @@ struct PackingList: View {
     @State private var newItemText: String = ""
     
     private var vehicleIcon: String {
-        journey.vehicleType?.iconName ?? "questionmark.circle"
+        journey.vehicle.iconName
     }
     
     var body: some View {
@@ -21,7 +21,7 @@ struct PackingList: View {
             VStack {
                 Section {
                     HStack {
-                        TextField("Was möchtest du mitnehmen?", text: $newItemText)
+                        TextField("What do you want to bring?", text: $newItemText)
                             .textFieldStyle(.roundedBorder)
                         
                         Button {
@@ -34,7 +34,7 @@ struct PackingList: View {
                     }
                     .padding([.horizontal, .top])
                 } header: {
-                    Text("Neuen Gegenstand hinzufügen")
+                    Text("Add New Item")
                         .font(.caption)
                         .foregroundColor(.secondary)
                         .padding(.leading)
@@ -43,7 +43,7 @@ struct PackingList: View {
                 Section {
                     if let packlist = journey.packlist, packlist.isEmpty {
                         Spacer()
-                        Text("Ich packe meinen Koffer mit...")
+                        Text("I'm packing my suitcase with...")
                         Spacer()
                     }else{
                         List {
@@ -72,7 +72,7 @@ struct PackingList: View {
                 } header: {
                     HStack {
                         Image(systemName: vehicleIcon)
-                        Text("Packliste für \(journey.destination)")
+                        Text("Packing List for \(journey.destination)")
                     }
                     .font(.headline)
                     .padding(.leading)
@@ -80,7 +80,7 @@ struct PackingList: View {
                 
                 Spacer()
             }
-            .navigationTitle("Packliste 🎒")
+            .navigationTitle("Packing List 🎒")
             .toolbar {
                 EditButton()
 

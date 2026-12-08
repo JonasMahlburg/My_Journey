@@ -22,7 +22,7 @@ struct ContentView: View {
                 ForEach (journeys) { journey in
                     NavigationLink(value: journey) {
                         HStack{
-                            Image(systemName: journey.vehicleType?.iconName ?? "car")
+                            Image(systemName: journey.vehicle.iconName)
                             VStack(alignment: .leading) {
                                 Text("\(journey.start) → \(journey.destination)")
                                     .font(.headline)
@@ -35,9 +35,9 @@ struct ContentView: View {
                 }
                 .onDelete(perform: deleteItems)
             }
-                .navigationTitle("Meine Reisen")
+                .navigationTitle("My Journeys")
                 .toolbar{
-                    Button("Reise hinzufügen", systemImage: "plus"){
+                    Button("Add Journey", systemImage: "plus"){
                         showingAddScreen = true
                     }
                 }
@@ -61,7 +61,7 @@ struct ContentView: View {
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: Journey.self, configurations: config)
         
-        container.mainContext.insert(Journey(destination: "Berlin", startDate: Date().addingTimeInterval(86400), vehicle: VehicleType.train.rawValue, start: "München"))
+        container.mainContext.insert(Journey(destination: "Berlin", startDate: Date().addingTimeInterval(86400), vehicle: VehicleType.train, start: "München"))
         
         return ContentView()
             .modelContainer(container)

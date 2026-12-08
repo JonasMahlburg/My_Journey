@@ -21,7 +21,7 @@ struct AddInfoView: View {
                     .border(Color.gray)
                     .padding()
                 
-                Button("Info hinzufügen") {
+                Button("Add Info") {
                     addInfo()
                 }
                 .padding()
@@ -29,10 +29,10 @@ struct AddInfoView: View {
                 
                 Spacer()
             }
-            .navigationTitle("Neue Info")
+            .navigationTitle("New Info")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Abbrechen") {
+                    Button("Cancel") {
                         dismiss()
                     }
                 }
@@ -55,17 +55,15 @@ struct AddInfoView: View {
 }
 
 #Preview {
-    let container: ModelContainer
-    do {
-        container = try ModelContainer(for: Journey.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-    } catch {
-        fatalError("Failed to create ModelContainer: \(error)")
-    }
+    let container = try! ModelContainer(
+        for: Journey.self,
+        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+    )
     
     let sample = Journey(
         destination: "London",
         startDate: .now,
-        vehicle: "Plane",
+        vehicle: .plane,
         infos: [
             "Good airplane food",
             "Looking for London Tower"

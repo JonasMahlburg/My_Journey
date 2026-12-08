@@ -47,35 +47,12 @@ struct DetailView: View {
     }
     
     
-    private var vehicleSymbolName: String {
-        switch journey.vehicle.lowercased() {
-        case "plane", "flugzeug":
-            return "airplane.up.right"
-        case "car", "auto":
-            return "car"
-        case "train", "zug":
-            return "train.side.front.car"
-        case "ship", "boat", "schiff", "boot":
-            return "ferry"
-        case "bicycle", "bike", "fahrrad":
-            return "bicycle"
-        case "bus":
-            return "bus"
-        case "tram":
-            return "tram"
-        case "walk", "zu fuß", "laufen":
-            return "figure.walk"
-        default:
-            return "questionmark.circle"
-        }
-    }
-    
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 8) {
                 Text("\(journey.start) to \(journey.destination)")
                     .font(.headline)
-                Image(systemName: vehicleSymbolName)
+                Image(systemName: journey.vehicle.iconName)
                     .symbolRenderingMode(.hierarchical)
                 Text(journey.startDate, style: .date)
             }
@@ -120,14 +97,14 @@ struct DetailView: View {
             }
 
         }
-        .navigationTitle("Reise")
+        .navigationTitle("Journey")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
                     Button {
                         isShowingAddInfoSheet = true
                     } label: {
-                        Label("Info hinzufügen", systemImage: "plus")
+                        Label("Add Info", systemImage: "plus")
                     }
                 }
             }
@@ -138,7 +115,7 @@ struct DetailView: View {
                     Button{
                         isShowingPackingSheet = true
                     } label:{
-                        Label("Packliste", systemImage: "checklist")
+                        Label("Packing List", systemImage: "checklist")
                     }
                 }
             }
@@ -193,7 +170,7 @@ struct DetailView: View {
             let sample = Journey(
                 destination: "London",
                 startDate: .now,
-                vehicle: "Plane",
+                vehicle: .plane,
                 infos: [
                     "Good airplane food",
                     "Looking for London Tower"
@@ -208,6 +185,6 @@ struct DetailView: View {
             }
             .modelContainer(container)
         } catch {
-            return Text("Fehler beim Erstellen des Containers: \(error.localizedDescription)")
+            return Text("Failed to create container: \(error.localizedDescription)")
         }
     }

@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
-enum VehicleType: String, Identifiable, CaseIterable {
+enum VehicleType: String, Identifiable, CaseIterable, Codable {
     case car = "Auto"
     case train = "Zug"
     case plane = "Flugzeug"
@@ -18,8 +18,16 @@ enum VehicleType: String, Identifiable, CaseIterable {
     
     var id: String { self.rawValue }
     
+    // rawValue stays German because it is persisted by SwiftData; only the display text is localized.
     var displayName: String {
-        self.rawValue
+        switch self {
+        case .car: String(localized: "Car")
+        case .train: String(localized: "Train")
+        case .plane: String(localized: "Plane")
+        case .ship: String(localized: "Ship")
+        case .bicycle: String(localized: "Bicycle")
+        case .walk: String(localized: "On Foot")
+        }
     }
     var iconName: String {
             switch self {
@@ -47,12 +55,12 @@ class Journey {
     var stops: [String]?
     var start: String
     var startDate: Date
-    var vehicle: String
+    var vehicle: VehicleType
     var infos: [String]?
     @Relationship(deleteRule: .cascade, inverse: \PackItem.journey)
     var packlist: [PackItem]?
 
-    init(destination: String, stops: [String]? = nil, startDate: Date, vehicle: String, infos: [String]? = nil, start: String, packlist: [PackItem]? = nil) {
+    init(destination: String, stops: [String]? = nil, startDate: Date, vehicle: VehicleType, infos: [String]? = nil, start: String, packlist: [PackItem]? = nil) {
         self.destination = destination
         self.stops = stops
         self.startDate = startDate
@@ -60,8 +68,5 @@ class Journey {
         self.infos = infos
         self.start = start
         self.packlist = packlist
-    }
-    var vehicleType: VehicleType? {
-        VehicleType(rawValue: vehicle)
     }
 }

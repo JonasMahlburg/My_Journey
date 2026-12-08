@@ -15,7 +15,7 @@ struct NewJourneyView: View {
     @State private var newJourney = Journey(
         destination: "",
         startDate: Date(),
-        vehicle: VehicleType.car.rawValue,
+        vehicle: .car,
         start: ""
     )
     
@@ -28,11 +28,8 @@ struct NewJourneyView: View {
                     
                     DatePicker("Start of Journey", selection: $newJourney.startDate)
                     
-                    Picker("Vehicle", selection: Binding(
-                        get: { newJourney.vehicleType ?? VehicleType.car },
-                        set: { newJourney.vehicle = $0.rawValue }
-                    )) {
-                        ForEach(VehicleType.allCases){ type in
+                    Picker("Vehicle", selection: $newJourney.vehicle) {
+                        ForEach(VehicleType.allCases) { type in
                             Text(type.displayName)
                                 .tag(type)
                         }
@@ -40,14 +37,14 @@ struct NewJourneyView: View {
                     .pickerStyle(.menu)
                 }
             }
-            .navigationTitle("Neue Reise hinzufügen")
+            .navigationTitle("New Journey")
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Abbrechen") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
                 
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Speichern") {
+                    Button("Save") {
                         saveJourney()
                     }
                     .disabled(newJourney.start.isEmpty || newJourney.destination.isEmpty)
@@ -57,7 +54,7 @@ struct NewJourneyView: View {
                     NavigationLink {
                         PackingList(journey: newJourney)
                     } label: {
-                        Label("Packliste", systemImage: "checklist")
+                        Label("Packing List", systemImage: "checklist")
                     }
                 }
             }
