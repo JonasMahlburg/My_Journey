@@ -103,17 +103,6 @@
         }
       }
     },
-    "Failed to create container: %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Container konnte nicht erstellt werden: %@"
-          }
-        }
-      }
-    },
     "I'm packing my suitcase with..." : {
       "localizations" : {
         "de" : {

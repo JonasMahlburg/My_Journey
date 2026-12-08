@@ -14,7 +14,7 @@ struct AddInfoView: View {
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack {
                 TextEditor(text: $newInfo)
                     .frame(height: 100)

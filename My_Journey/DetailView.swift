@@ -149,14 +149,10 @@ struct DetailView: View {
     }
     
     private func geocodeAddressString(_ string: String) async -> CLLocationCoordinate2D? {
-        await withCheckedContinuation { continuation in
-            let geocoder = CLGeocoder()
-            geocoder.geocodeAddressString(string) { placemarks, _ in
-                if let location = placemarks?.first?.location?.coordinate {
-                    continuation.resume(returning: location)
-                } else {
-                    continuation.resume(returning: nil)
-                }
+        guard let request = MKGeocodingRequest(addressString: string) else { return nil }
+        return await withCheckedContinuation { continuation in
+            request.getMapItems { mapItems, _ in
+                continuation.resume(returning: mapItems?.first?.location.coordinate)
             }
         }
     }

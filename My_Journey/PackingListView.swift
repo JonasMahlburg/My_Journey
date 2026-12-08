@@ -17,7 +17,7 @@ struct PackingList: View {
     }
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack {
                 Section {
                     HStack {
